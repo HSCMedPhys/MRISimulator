@@ -297,11 +297,11 @@ const SEQD={SE:"Spin echo: a 90° pulse, then a 180° pulse that cancels static 
 
 /* ---------- atlas ---------- */
 async function loadAtlas(){
- const resp=await fetch("abd.b64.txt");
+  const resp=await fetch("brain.b64.txt");
  if(!resp.ok)throw new Error("HTTP "+resp.status);
  // GitHub Pages gzips the file, so Content-Length is the compressed size;
  // the stream gives uncompressed bytes. Use the known file size instead.
- const TOTAL=2916840;
+ const TOTAL=5672656;
  const reader=resp.body.getReader(),chunks=[],msg=$("loading");
  let got=0;
  for(;;){
