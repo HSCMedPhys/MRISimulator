@@ -297,7 +297,22 @@ const SEQD={SE:"Spin echo: a 90° pulse, then a 180° pulse that cancels static 
 
 /* ---------- atlas ---------- */
 async function loadAtlas(){
- const t=(await(await fetch("brain.b64.txt")).text()).trim();
+ const resp=await fetch("abd.b64.txt");
+ if(!resp.ok)throw new Error("HTTP "+resp.status);
+ // GitHub Pages gzips the file, so Content-Length is the compressed size;
+ // the stream gives uncompressed bytes. Use the known file size instead.
+ const TOTAL=2916840;
+ const reader=resp.body.getReader(),chunks=[],msg=$("loading");
+ let got=0;
+ for(;;){
+  const{done,value}=await reader.read();
+  if(done)break;
+  chunks.push(value);got+=value.length;
+  msg.textContent=`Loading anatomy… ${Math.min(99,Math.round(got/TOTAL*100))}%  (${(got/1e6).toFixed(1)} of ${(TOTAL/1e6).toFixed(1)} MB)`;
+ }
+ msg.textContent="Decoding anatomy…";
+ await new Promise(r=>setTimeout(r,0));   // let the text paint before the decode step
+ const t=new TextDecoder().decode(await new Blob(chunks).arrayBuffer()).trim();
  const bin=Uint8Array.from(atob(t),c=>c.charCodeAt(0));
  const raw=new Uint8Array(await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("deflate"))).arrayBuffer());
  for(let r=0,m=raw.length/GW;r<m;r++){let a=0;const o=r*GW;for(let x=0;x<GW;x++){a=(a+raw[o+x])&255;raw[o+x]=a}}
