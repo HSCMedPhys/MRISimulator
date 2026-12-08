@@ -18,7 +18,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 28px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:14px 0 12px;border-bottom:1px solid var(--line)}
 header h1{font-size:19px;font-weight:600;margin:0;letter-spacing:-.01em}
-header p{margin:0;color:var(--mute);flex:1;min-width:240px;max-width:78ch;font-size:13px}
+header p{margin:0;color:var(--mute);flex:1;min-width:240px;max-width:78ch;font-size:13px}.cachenote{margin:10px 0 0;padding:8px 12px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--fat);border-radius:6px;color:var(--mute);font-size:12.5px}
 .layout{display:grid;gap:14px;padding-top:14px;grid-template-columns:292px minmax(340px,560px) minmax(0,1fr);align-items:start}
 @media(max-width:1200px){.layout{grid-template-columns:292px minmax(0,1fr)}.right{grid-column:1/-1}}
 @media(max-width:740px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -108,7 +108,7 @@ body.quiz #qnote{display:block}
   <a class="btn" href="../brain/index.html">Brain MRI simulator</a>
   <button class="btn" id="quizBtn" type="button">Quiz mode</button>
 </header>
-
+<p class="cachenote">Heads up: the first time you open this page, it downloads about 2 MB of anatomy data, which can take a little while on a slow connection. Your browser keeps a copy for only about 10 minutes. After that, opening or reloading the page downloads it again.</p>
 <div class="layout">
   <div class="col left">
     <div class="panel" id="qnote">Controls are hidden until you answer. Drag on the image to change window and level, and hover to identify tissues.</div>
